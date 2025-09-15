@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.VaccineStationMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="VaccineStationResultMap" type="org.example.model.VaccineStation">
+        <id property="siteId" column="site_id"/>
+        <result property="siteName" column="site_name"/>
+        <result property="siteLocation" column="site_location"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="businessHours" column="business_hours"/>
+        <result property="contactNumber" column="contact_number"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="VaccineStationResultMap">
+        SELECT *
+        FROM vaccine_station
+        <where>
+            <if test="siteName != null">and site_name like concat('%', #{siteName}, '%')</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.VaccineStation">
+        INSERT INTO vaccine_station (  site_id ,  site_name ,  site_location ,  create_time ,  update_time ,  is_deleted,contact_number, business_hours ) VALUES (  #{siteId} ,  #{siteName} ,  #{siteLocation} ,  #{createTime} ,  #{updateTime} ,  #{isDeleted},#{contactNumber},#{businessHours} )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.VaccineStation">
+        UPDATE vaccine_station SET  site_id = #{siteId},  site_name = #{siteName},  site_location = #{siteLocation},  create_time = #{createTime},  update_time = #{updateTime},  is_deleted = #{isDeleted}, contact_number = #{contactNumber}, business_hours = #{businessHours}
+        WHERE site_id = #{siteId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM vaccine_station WHERE site_id = #{siteId}
+    </delete>
+</mapper>

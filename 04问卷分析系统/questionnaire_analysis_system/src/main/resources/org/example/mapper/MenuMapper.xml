@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+        <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+                "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.MenuMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="MenuResultMap" type="org.example.model.Menu">
+        <id property="id" column="id"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="menuName" column="menu_name"/>
+        <result property="menuKey" column="menu_key"/>
+        <result property="path" column="path"/>
+        <result property="menuStyle" column="menu_style"/>
+        <result property="isVisible" column="is_visible"/>
+    </resultMap>
+
+    <!-- 查询单个菜单 -->
+    <select id="findByMenuId" resultMap="MenuResultMap">
+        SELECT id, parent_id, menu_name, menu_key, path, menu_style, is_visible
+        FROM menu
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有菜单 -->
+    <select id="findAllMenu" resultMap="MenuResultMap">
+        SELECT id, parent_id, menu_name, menu_key, path, menu_style, is_visible
+        FROM menu
+        <where>
+            <if test="menuName != null and menuName != ''">
+                AND menu_name LIKE CONCAT('%', #{menuName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据父级ID查询菜单 -->
+    <select id="selectMenusByParentId" resultMap="MenuResultMap">
+        SELECT id, parent_id, menu_name, menu_key, path, menu_style, is_visible
+        FROM menu
+        WHERE parent_id = #{parentId}
+    </select>
+
+    <!-- 插入菜单 -->
+    <insert id="insertMenu" parameterType="org.example.model.Menu">
+        INSERT INTO menu (parent_id, menu_name, menu_key, path, menu_style, is_visible)
+        VALUES (#{parentId}, #{menuName}, #{menuKey}, #{path}, #{menuStyle}, #{isVisible})
+    </insert>
+
+    <!-- 更新菜单 -->
+    <update id="updateMenu" parameterType="org.example.model.Menu">
+        UPDATE menu
+        SET parent_id = #{parentId}, menu_name = #{menuName}, menu_key = #{menuKey},
+        path = #{path}, menu_style = #{menuStyle}, is_visible = #{isVisible}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除菜单 -->
+    <delete id="deleteByMenuId" parameterType="int">
+        DELETE FROM menu WHERE id = #{id}
+    </delete>
+
+</mapper>

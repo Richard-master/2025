@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_vaccination_system?useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mybatis:
+    mapper-locations: classpath*:/mapper/**Mapper.xml
+    type-aliases-package: org.example.model
+server:
+  port: 9999
+file:
+  upload:
+    location: H:\06家乡特色推荐系统\家乡特色推荐系统\hometown_featured_recommendation_system\src\main\resources\upload

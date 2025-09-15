@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.VaccineAppointmentMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="VaccineAppointmentResultMap" type="org.example.model.VaccineAppointment">
+        <id property="appointmentNumber" column="appointment_number"/>
+        <result property="reservationSite" column="reservation_site"/>
+        <result property="scheduleAVaccineAppointment" column="schedule_a_vaccine_appointment"/>
+        <result property="fullName" column="full_name"/>
+        <result property="idCard" column="id_card"/>
+        <result property="cellphoneNumber" column="cellphone_number"/>
+        <result property="appointmentUser" column="appointment_user"/>
+        <result property="timeOfAppointment" column="time_of_appointment"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+
+    </resultMap>
+
+    <select id="findAll" resultMap="VaccineAppointmentResultMap">
+        SELECT *
+        FROM vaccine_appointment
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.VaccineAppointment">
+        INSERT INTO vaccine_appointment (  appointment_number ,  reservation_site ,  schedule_a_vaccine_appointment ,  full_name ,  id_card ,  cellphone_number ,  appointment_user ,  time_of_appointment ,  create_time ,  update_time ,  is_deleted) VALUES (  #{appointmentNumber} ,  #{reservationSite} ,  #{scheduleAVaccineAppointment} ,  #{fullName} ,  #{idCard} ,  #{cellphoneNumber} ,  #{appointmentUser} ,  #{timeOfAppointment} ,  #{createTime} ,  #{updateTime} ,  #{isDeleted} )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.VaccineAppointment">
+        UPDATE vaccine_appointment SET  appointment_number = #{appointmentNumber},  reservation_site = #{reservationSite},  schedule_a_vaccine_appointment = #{scheduleAVaccineAppointment},  full_name = #{fullName},  id_card = #{idCard},  cellphone_number = #{cellphoneNumber},  appointment_user = #{appointmentUser},  time_of_appointment = #{timeOfAppointment},  create_time = #{createTime},  update_time = #{updateTime},  is_deleted = #{isDeleted}
+        WHERE appointment_number = #{appointmentNumber}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM vaccine_appointment WHERE appointment_number = #{appointmentNumber}
+    </delete>
+</mapper>

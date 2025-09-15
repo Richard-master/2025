@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.VaccinesMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="VaccinesResultMap" type="org.example.model.Vaccines">
+        <id property="vaccineId" column="vaccine_id"/>
+        <result property="vaccineNumber" column="vaccine_number"/>
+        <result property="vaccineName" column="vaccine_name"/>
+        <result property="typesOfVaccines" column="types_of_vaccines"/>
+        <result property="siteName" column="site_name"/>
+        <result property="picture" column="picture"/>
+        <result property="dateOfManufacture" column="date_of_manufacture"/>
+        <result property="needleCount" column="needle_count"/>
+        <result property="qualityGuaranteePeriod" column="quality_guarantee_period"/>
+        <result property="manufacturer" column="manufacturer"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        
+    </resultMap>
+
+    <select id="findAll" resultMap="VaccinesResultMap">
+        SELECT *
+        FROM vaccines
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.Vaccines">
+        INSERT INTO vaccines (  vaccine_id ,  vaccine_number ,  vaccine_name ,  types_of_vaccines ,  site_name ,  picture ,  date_of_manufacture ,  needle_count ,  quality_guarantee_period ,  manufacturer ,  create_time ,  update_time ,  is_deleted ) VALUES (  #{vaccineId} ,  #{vaccineNumber} ,  #{vaccineName} ,  #{typesOfVaccines} ,  #{siteName} ,  #{picture} ,  #{dateOfManufacture} ,  #{needleCount} ,  #{qualityGuaranteePeriod} ,  #{manufacturer} ,  #{createTime} ,  #{updateTime} ,  #{isDeleted} )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.Vaccines">
+        UPDATE vaccines SET  vaccine_id = #{vaccineId},  vaccine_number = #{vaccineNumber},  vaccine_name = #{vaccineName},  types_of_vaccines = #{typesOfVaccines},  site_name = #{siteName},  picture = #{picture},  date_of_manufacture = #{dateOfManufacture},  needle_count = #{needleCount},  quality_guarantee_period = #{qualityGuaranteePeriod},  manufacturer = #{manufacturer},  create_time = #{createTime},  update_time = #{updateTime},  is_deleted = #{isDeleted}
+        WHERE vaccine_id = #{vaccineId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM vaccines WHERE vaccine_id = #{vaccineId}
+    </delete>
+</mapper>

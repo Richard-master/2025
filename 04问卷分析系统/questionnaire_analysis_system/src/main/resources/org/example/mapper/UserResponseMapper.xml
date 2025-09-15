@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.UserResponseMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="UserResponseResultMap" type="org.example.model.UserResponse">
+
+        <id property="answerId" column="answer_id"/>
+        <result property="answerUsers" column="answer_users"/>
+        <result property="answerTheQuestionnaire" column="answer_the_questionnaire"/>
+        <result property="answerQuestions" column="answer_questions"/>
+        <result property="answerContent" column="answer_content"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <association property="user" javaType="org.example.model.User" resultMap="UserResultMap"/>
+        <association property="questionnaire" javaType="org.example.model.Questionnaire" resultMap="QuestionnaireResultMap"/>
+        <association property="questions" javaType="org.example.model.QuestionnaireQuestions" resultMap="QuestionnaireQuestionsResultMap"/>
+    </resultMap>
+
+    <resultMap id="UserResultMap" type="org.example.model.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <resultMap id="QuestionnaireResultMap" type="org.example.model.Questionnaire">
+        <id property="questionnaireId" column="questionnaire_id"/>
+        <result property="questionnaireTitle" column="questionnaire_title"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="publisher" column="publisher"/>
+        <result property="questionnaireImages" column="questionnaire_images"/>
+    </resultMap>
+
+    <resultMap id="QuestionnaireQuestionsResultMap" type="org.example.model.QuestionnaireQuestions">
+        <id property="problemId" column="problem_id"/>
+        <result property="questionTitle" column="question_title"/>
+        <result property="problemType" column="problem_type"/>
+        <result property="questionnaireId" column="questionnaire_id"/>
+        <result property="answerOptions" column="answer_options"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="UserResponseResultMap">
+        SELECT *
+        FROM user_response a
+                 left join user b on a.answer_users = b.id
+                 left join questionnaire c on a.answer_the_questionnaire = c.questionnaire_id
+                 left join questionnaire_questions d on a.answer_questions = d.problem_id
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.UserResponse">
+        INSERT INTO user_response (
+        answer_id  , 
+        answer_users  , 
+        answer_the_questionnaire  , 
+        answer_questions  , 
+        answer_content  , 
+        create_time  , 
+        update_time  , 
+        is_deleted 
+        ) VALUES (
+        #{answerId}  , 
+        #{answerUsers}  , 
+        #{answerTheQuestionnaire}  , 
+        #{answerQuestions}  , 
+        #{answerContent}  , 
+        #{createTime}  , 
+        #{updateTime}  , 
+        #{isDeleted} 
+        )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.UserResponse">
+        UPDATE user_response
+        SET
+        <if test="answerId != null and answerId != ''">
+        answer_id = #{answerId} ,
+        </if>
+        <if test="answerUsers != null and answerUsers != ''">
+        answer_users = #{answerUsers} ,
+        </if>
+        <if test="answerTheQuestionnaire != null and answerTheQuestionnaire != ''">
+        answer_the_questionnaire = #{answerTheQuestionnaire} ,
+        </if>
+        <if test="answerQuestions != null and answerQuestions != ''">
+        answer_questions = #{answerQuestions} ,
+        </if>
+        <if test="answerContent != null and answerContent != ''">
+        answer_content = #{answerContent} ,
+        </if>
+        create_time = #{createTime} ,
+        update_time = #{updateTime} ,
+        is_deleted = #{isDeleted}
+        WHERE
+        answer_id = #{answerId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM user_response
+        WHERE
+        answer_id = #{answerId}
+    </delete>
+</mapper>

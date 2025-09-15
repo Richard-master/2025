@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.UserFeedbackMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="UserFeedbackResultMap" type="org.example.model.UserFeedback">
+
+        <id property="feedbackId" column="feedback_id"/>
+        <result property="feedbackToUsers" column="feedback_to_users"/>
+        <result property="feedbackQuestionnaire" column="feedback_questionnaire"/>
+        <result property="userSuggestion" column="user_suggestion"/>
+        <result property="userRating" column="user_rating"/>
+        <result property="processingStatus" column="processing_status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <association property="user" javaType="org.example.model.User" resultMap="UserResultMap"/>
+        <association property="questionnaire" javaType="org.example.model.Questionnaire" resultMap="QuestionnaireResultMap"/>
+    </resultMap>
+
+    <resultMap id="UserResultMap" type="org.example.model.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <resultMap id="QuestionnaireResultMap" type="org.example.model.Questionnaire">
+        <id property="questionnaireId" column="questionnaire_id"/>
+        <result property="questionnaireTitle" column="questionnaire_title"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="publisher" column="publisher"/>
+        <result property="questionnaireImages" column="questionnaire_images"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="UserFeedbackResultMap">
+        SELECT *
+        FROM user_feedback u
+        left join user u1 on u.feedback_to_users = u1.id
+        left join questionnaire q on u.feedback_questionnaire = q.questionnaire_id
+        <where>
+            <if test="feedbackId != null and feedbackId != ''">
+                AND u.feedback_id LIKE CONCAT('%', #{feedbackId}, '%')
+            </if>
+            <if test="feedbackToUsers != null and feedbackToUsers != ''">
+                AND u.feedback_to_users LIKE CONCAT('%', #{feedbackToUsers}, '%')
+            </if>
+            <if test="feedbackQuestionnaire != null and feedbackQuestionnaire != ''">
+                AND u.feedback_questionnaire LIKE CONCAT('%', #{feedbackQuestionnaire}, '%')
+            </if>
+            <if test="userSuggestion != null and userSuggestion != ''">
+                AND u.user_suggestion LIKE CONCAT('%', #{userSuggestion}, '%')
+            </if>
+            <if test="userRating != null and userRating != ''">
+                AND u.user_rating LIKE CONCAT('%', #{userRating}, '%')
+            </if>
+            <if test="processingStatus != null and processingStatus != ''">
+                AND u.processing_status LIKE CONCAT('%', #{processingStatus}, '%')
+            </if>
+            <if test="createTime != null and createTime != ''">
+                AND u.create_time LIKE CONCAT('%', #{createTime}, '%')
+            </if>
+            <if test="updateTime != null and updateTime != ''">
+                AND u.update_time LIKE CONCAT('%', #{updateTime}, '%')
+            </if>
+            <if test="isDeleted != null and isDeleted != ''">
+                AND u.is_deleted LIKE CONCAT('%', #{isDeleted}, '%')
+            </if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.UserFeedback">
+        INSERT INTO user_feedback (
+        feedback_id  , 
+        feedback_to_users  , 
+        feedback_questionnaire  , 
+        user_suggestion  , 
+        user_rating  , 
+        processing_status  , 
+        create_time  , 
+        update_time  , 
+        is_deleted 
+        ) VALUES (
+        #{feedbackId}  , 
+        #{feedbackToUsers}  , 
+        #{feedbackQuestionnaire}  , 
+        #{userSuggestion}  , 
+        #{userRating}  , 
+        #{processingStatus}  , 
+        #{createTime}  , 
+        #{updateTime}  , 
+        #{isDeleted} 
+        )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.UserFeedback">
+        UPDATE user_feedback
+        SET
+        <if test="feedbackId != null and feedbackId != ''">
+        feedback_id = #{feedbackId} ,
+        </if>
+        <if test="feedbackToUsers != null and feedbackToUsers != ''">
+        feedback_to_users = #{feedbackToUsers} ,
+        </if>
+        <if test="feedbackQuestionnaire != null and feedbackQuestionnaire != ''">
+        feedback_questionnaire = #{feedbackQuestionnaire} ,
+        </if>
+        <if test="userSuggestion != null and userSuggestion != ''">
+        user_suggestion = #{userSuggestion} ,
+        </if>
+        <if test="userRating != null and userRating != ''">
+        user_rating = #{userRating} ,
+        </if>
+        <if test="processingStatus != null and processingStatus != ''">
+        processing_status = #{processingStatus} ,
+        </if>
+        create_time = #{createTime} ,
+        update_time = #{updateTime} ,
+        is_deleted = #{isDeleted}
+        WHERE
+        feedback_id = #{feedbackId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM user_feedback
+        WHERE
+        feedback_id = #{feedbackId}
+    </delete>
+</mapper>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.QuestionnaireMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="QuestionnaireResultMap" type="org.example.model.Questionnaire">
+        <id property="questionnaireId" column="questionnaire_id"/>
+        <result property="questionnaireTitle" column="questionnaire_title"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="questionnaireImages" column="questionnaire_images"/>
+        <result property="publisher" column="publisher"/>
+        <result property="questionnaireType" column="questionnaire_type"/>
+        <association property="classification" javaType="org.example.model.QuestionnaireClassification" resultMap="QuestionnaireClassificationResultMap" />
+    </resultMap>
+
+    <resultMap id="QuestionnaireClassificationResultMap" type="org.example.model.QuestionnaireClassification">
+
+        <id property="classificationId" column="classification_id"/>
+        <result property="classificationName" column="classification_name"/>
+        <result property="categoryCover" column="category_cover"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+
+    </resultMap>
+
+    <select id="findAll" resultMap="QuestionnaireResultMap">
+        SELECT *
+        FROM questionnaire u
+        left join questionnaire_classification b on u.questionnaire_type = b.classification_id
+        <where>
+            <if test="questionnaireId != null and questionnaireId != ''">
+                AND u.questionnaire_id LIKE CONCAT('%', #{questionnaireId}, '%')
+            </if>
+            <if test="questionnaireTitle != null and questionnaireTitle != ''">
+                AND u.questionnaire_title LIKE CONCAT('%', #{questionnaireTitle}, '%')
+            </if>
+            <if test="createTime != null and createTime != ''">
+                AND u.create_time LIKE CONCAT('%', #{createTime}, '%')
+            </if>
+            <if test="updateTime != null and updateTime != ''">
+                AND u.update_time LIKE CONCAT('%', #{updateTime}, '%')
+            </if>
+            <if test="isDeleted != null and isDeleted != ''">
+                AND u.is_deleted LIKE CONCAT('%', #{isDeleted}, '%')
+            </if>
+            <if test="questionnaireImages != null and questionnaireImages != ''">
+                AND u.questionnaire_images LIKE CONCAT('%', #{questionnaireImages}, '%')
+            </if>
+            <if test="publisher != null and publisher != ''">
+                AND u.publisher LIKE CONCAT('%', #{publisher}, '%')
+            </if>
+            <if test="questionnaireType != null and questionnaireType != ''">
+                AND u.questionnaire_type LIKE CONCAT('%', #{questionnaireType}, '%')
+            </if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.Questionnaire">
+        INSERT INTO questionnaire (
+        questionnaire_id  , 
+        questionnaire_title  , 
+        create_time  , 
+        update_time  , 
+        is_deleted  , 
+        questionnaire_images  , 
+        publisher  , 
+        questionnaire_type 
+        ) VALUES (
+        #{questionnaireId}  , 
+        #{questionnaireTitle}  , 
+        #{createTime}  , 
+        #{updateTime}  , 
+        #{isDeleted}  , 
+        #{questionnaireImages}  , 
+        #{publisher}  , 
+        #{questionnaireType} 
+        )
+    </insert>
+
+    <update id="update" parameterType="org.example.model.Questionnaire">
+        UPDATE questionnaire
+        SET
+        <if test="questionnaireId != null and questionnaireId != ''">
+        questionnaire_id = #{questionnaireId} ,
+        </if>
+        <if test="questionnaireTitle != null and questionnaireTitle != ''">
+        questionnaire_title = #{questionnaireTitle} ,
+        </if>
+        create_time = #{createTime} ,
+        update_time = #{updateTime} ,
+        <if test="isDeleted != null and isDeleted != ''">
+        is_deleted = #{isDeleted} ,
+        </if>
+        <if test="questionnaireImages != null and questionnaireImages != ''">
+        questionnaire_images = #{questionnaireImages} ,
+        </if>
+        <if test="publisher != null and publisher != ''">
+        publisher = #{publisher} ,
+        </if>
+        <if test="questionnaireType != null and questionnaireType != ''">
+        questionnaire_type = #{questionnaireType} 
+        </if>
+        WHERE
+        questionnaire_id = #{questionnaireId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM questionnaire
+        WHERE
+        questionnaire_id = #{questionnaireId}
+        questionnaire_type = #{questionnaireType}
+    </delete>
+</mapper>

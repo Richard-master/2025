@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.QuestionnaireQuestionsMapper">
+
+    <resultMap id="QuestionnaireQuestionsResultMap" type="org.example.model.QuestionnaireQuestions">
+        <id property="problemId" column="problem_id"/>
+        <result property="questionTitle" column="question_title"/>
+        <result property="problemType" column="problem_type"/>
+        <result property="questionnaireId" column="questionnaire_id"/>
+        <result property="answerOptions" column="answer_options"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="optionCount" column="option_count"/>
+        <association property="questionnaire" javaType="org.example.model.Questionnaire" resultMap="QuestionnaireResultMap">
+        </association>
+    </resultMap>
+
+    <resultMap id="QuestionnaireResultMap" type="org.example.model.Questionnaire">
+        <!-- 使用别名 b_questionnaire_id 进行映射 -->
+        <id property="questionnaireId" column="b_questionnaire_id"/>
+        <result property="questionnaireTitle" column="b_questionnaire_title"/>
+        <result property="createTime" column="b_create_time"/>
+        <result property="updateTime" column="b_update_time"/>
+        <result property="isDeleted" column="b_is_deleted"/>
+        <result property="publisher" column="b_publisher"/>
+        <result property="questionnaireImages" column="b_questionnaire_images" />
+    </resultMap>
+
+    <select id="findAll" resultMap="QuestionnaireQuestionsResultMap">
+        SELECT
+        a.problem_id,
+        a.question_title,
+        a.problem_type,
+        a.questionnaire_id,
+        a.answer_options,
+        a.create_time,
+        a.update_time,
+        a.is_deleted,
+        a.option_count,
+        -- 为 questionnaire 表的列取别名
+        b.questionnaire_id as b_questionnaire_id,
+        b.questionnaire_title as b_questionnaire_title,
+        b.create_time as b_create_time,
+        b.update_time as b_update_time,
+        b.is_deleted as b_is_deleted,
+        b.publisher as b_publisher,
+        b.questionnaire_images as b_questionnaire_images
+        FROM questionnaire_questions a
+        left join questionnaire b on a.questionnaire_id = b.questionnaire_id
+        <where>
+            <if test="questionTitle != null"> and a.question_title like CONCAT('%', #{questionTitle}, '%')</if>
+            <if test="questionnaireId != null"> and a.questionnaire_id = #{questionnaireId}</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.QuestionnaireQuestions">
+        INSERT INTO questionnaire_questions (problem_id, question_title, problem_type, questionnaire_id, answer_options,
+                                             create_time, update_time, is_deleted, option_count)
+        VALUES (#{problemId}, #{questionTitle}, #{problemType}, #{questionnaireId}, #{answerOptions}, #{createTime},
+                #{updateTime}, #{isDeleted}, #{optionCount})
+    </insert>
+
+    <update id="update" parameterType="org.example.model.QuestionnaireQuestions">
+        UPDATE questionnaire_questions
+        SET problem_id       = #{problemId},
+            question_title   = #{questionTitle},
+            problem_type     = #{problemType},
+            questionnaire_id = #{questionnaireId},
+            answer_options   = #{answerOptions},
+            create_time      = #{createTime},
+            update_time      = #{updateTime},
+            is_deleted       = #{isDeleted},
+            option_count     = #{optionCount}
+        WHERE problem_id = #{problemId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM questionnaire_questions
+        WHERE problem_id = #{problemId}
+    </delete>
+</mapper>

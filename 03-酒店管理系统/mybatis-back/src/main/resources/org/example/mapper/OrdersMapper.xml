@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.OrdersMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="OrdersResultMap" type="org.example.model.Orders">
+        <id property="orderId" column="order_id"/>
+        <result property="roomNumber" column="room_number"/>
+        <result property="customerId" column="customer_id"/>
+        <result property="checkInDate" column="check_in_date"/>
+        <result property="departureDate" column="departure_date"/>
+        <result property="totalOrderPrice" column="total_order_price"/>
+        <result property="paymentMethod" column="payment_method"/>
+    </resultMap>
+
+    <select id="findById" parameterType="int" resultMap="OrdersResultMap">
+        SELECT * FROM orders WHERE order_id = #{id}
+    </select>
+
+
+    <select id="findAll" resultMap="OrdersResultMap">
+        SELECT *
+        FROM orders
+        <where>
+            <if test="orderId != null">order_id = #{orderId}</if>
+            <if test="roomNumber != null">AND room_number LIKE CONCAT('%', #{roomNumber}, '%')</if>
+            <if test="customerId != null">AND customer_id = #{customerId}</if>
+            <if test="checkInDate != null">AND check_in_date = #{checkInDate}</if>
+            <if test="departureDate != null">AND departure_date = #{departureDate}</if>
+            <if test="totalOrderPrice != null">AND total_order_price = #{totalOrderPrice}</if>
+            <if test="paymentMethod != null">AND payment_method = #{paymentMethod}</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.Orders">
+        INSERT INTO orders (order_id, room_number, customer_id, check_in_date, departure_date, total_order_price,
+                            payment_method)
+        VALUES (#{orderId}, #{roomNumber}, #{customerId}, #{checkInDate}, #{departureDate}, #{totalOrderPrice},
+                #{paymentMethod})
+    </insert>
+
+    <update id="update" parameterType="org.example.model.Orders">
+        UPDATE orders
+        SET order_id          = #{orderId},
+            room_number       = #{roomNumber},
+            customer_id       = #{customerId},
+            check_in_date     = #{checkInDate},
+            departure_date    = #{departureDate},
+            total_order_price = #{totalOrderPrice},
+            payment_method    = #{paymentMethod}
+        WHERE order_id = #{orderId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM orders
+        WHERE order_id = #{id}
+    </delete>
+</mapper>

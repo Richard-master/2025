@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.VaccineInventoryMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="VaccineInventoryResultMap" type="org.example.model.VaccineInventory">
+        <id property="inventoryId" column="inventory_id"/>
+        <result property="vaccines" column="vaccines"/>
+        <result property="site" column="site"/>
+        <result property="stock" column="stock"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        
+    </resultMap>
+
+    <select id="findAll" resultMap="VaccineInventoryResultMap">
+        SELECT *
+        FROM vaccine_inventory
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.VaccineInventory">
+        INSERT INTO vaccine_inventory (  inventory_id ,  vaccines ,  site ,  stock ,  create_time ,  update_time ,  is_deleted) VALUES (  #{inventoryId} ,  #{vaccines} ,  #{site} ,  #{stock} ,  #{createTime} ,  #{updateTime} ,  #{isDeleted})
+    </insert>
+
+    <update id="update" parameterType="org.example.model.VaccineInventory">
+        UPDATE vaccine_inventory SET  inventory_id = #{inventoryId},  vaccines = #{vaccines},  site = #{site},  stock = #{stock},  create_time = #{createTime},  update_time = #{updateTime},  is_deleted = #{isDeleted},
+        WHERE inventory_id = #{inventoryId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM vaccine_inventory WHERE inventory_id = #{inventoryId}
+    </delete>
+</mapper>

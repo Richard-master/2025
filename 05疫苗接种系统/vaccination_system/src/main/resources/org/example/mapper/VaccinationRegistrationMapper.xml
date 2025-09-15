@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.VaccinationRegistrationMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="VaccinationRegistrationResultMap" type="org.example.model.VaccinationRegistration">
+        <id property="registrationId" column="registration_id"/>
+        <result property="vaccinationNumber" column="vaccination_number"/>
+        <result property="scheduleAVaccineAppointment" column="schedule_a_vaccine_appointment"/>
+        <result property="fullName" column="full_name"/>
+        <result property="cellphoneNumber" column="cellphone_number"/>
+        <result property="vaccinationTime" column="vaccination_time"/>
+        <result property="nextVaccinationTime" column="next_vaccination_time"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="idCard" column="id_card"/>
+        <result property="site" column="site"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="VaccinationRegistrationResultMap">
+        SELECT *
+        FROM vaccination_registration
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.VaccinationRegistration">
+        INSERT INTO vaccination_registration (registration_id, vaccination_number, schedule_a_vaccine_appointment,
+                                              full_name, cellphone_number, vaccination_time, next_vaccination_time,
+                                              create_time, update_time, is_deleted, id_card, site)
+        VALUES (#{registrationId}, #{vaccinationNumber}, #{scheduleAVaccineAppointment}, #{fullName},
+                #{cellphoneNumber}, #{vaccinationTime}, #{nextVaccinationTime}, #{createTime}, #{updateTime},
+                #{isDeleted}, #{idCard}, #{site})
+    </insert>
+
+    <update id="update" parameterType="org.example.model.VaccinationRegistration">
+        UPDATE vaccination_registration
+        SET registration_id                = #{registrationId},
+            vaccination_number             = #{vaccinationNumber},
+            schedule_a_vaccine_appointment = #{scheduleAVaccineAppointment},
+            full_name                      = #{fullName},
+            cellphone_number               = #{cellphoneNumber},
+            vaccination_time               = #{vaccinationTime},
+            next_vaccination_time          = #{nextVaccinationTime},
+            create_time                    = #{createTime},
+            update_time                    = #{updateTime},
+            is_deleted                     = #{isDeleted},
+            id_card                        = #{idCard},
+            site                           = #{site}
+        WHERE registration_id = #{registrationId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM vaccination_registration
+        WHERE registration_id = #{registrationId}
+    </delete>
+</mapper>

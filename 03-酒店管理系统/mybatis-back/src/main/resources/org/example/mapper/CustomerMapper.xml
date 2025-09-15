@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.mapper.CustomerMapper">
+
+    <!-- 定义resultMap -->
+    <resultMap id="CustomerResultMap" type="org.example.model.Customer">
+        <id property="customerId" column="customer_id"/>
+        <result property="customerIdCard" column="customer_id_card"/>
+        <result property="customerName" column="customer_name"/>
+        <result property="customerPhoneNumber" column="customer_phone_number"/>
+        <result property="customerAddress" column="customer_address"/>
+    </resultMap>
+
+    <select id="findById" parameterType="int" resultMap="CustomerResultMap">
+        SELECT * FROM customer WHERE customer_id = #{id}
+    </select>
+
+
+    <select id="findAll" resultMap="CustomerResultMap">
+        SELECT *
+        FROM customer
+        <where>
+            <if test="customerId != null">customer_id = #{customerId}</if>
+            <if test="customerIdCard != null">AND customer_id_card LIKE CONCAT('%', #{customerIdCard}, '%')</if>
+            <if test="customerName != null">AND customer_name LIKE CONCAT('%', #{customerName}, '%')</if>
+            <if test="customerPhoneNumber != null">AND customer_phone_number LIKE CONCAT('%', #{customerPhoneNumber}, '%')</if>
+            <if test="customerAddress != null">AND customer_address LIKE CONCAT('%', #{customerAddress}, '%')</if>
+        </where>
+    </select>
+
+    <insert id="insert" parameterType="org.example.model.Customer">
+        INSERT INTO customer (customer_id, customer_id_card, customer_name, customer_phone_number, customer_address)
+        VALUES (#{customerId}, #{customerIdCard}, #{customerName}, #{customerPhoneNumber}, #{customerAddress})
+    </insert>
+
+    <update id="update" parameterType="org.example.model.Customer">
+        UPDATE customer SET  customer_id = #{customerId},  customer_id_card = #{customerIdCard},  customer_name = #{customerName},  customer_phone_number = #{customerPhoneNumber},  customer_address = #{customerAddress}
+        WHERE customer_id = #{customerId}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        DELETE
+        FROM customer WHERE customer_id = #{id}
+    </delete>
+</mapper>
